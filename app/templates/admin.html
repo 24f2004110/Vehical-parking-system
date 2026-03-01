@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartPark – Admin Panel</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #f6f7fb;
+    }
+
+    /* Navbar */
+    .navbar {
+        display: flex;
+        align-items: center;
+        padding: 15px 25px;
+        background: white;
+        border-bottom: 1px solid #ddd;
+        font-size: 20px;
+        font-weight: bold;
+    }
+
+    .nav-links {
+        margin-left: auto;
+        display: flex;
+        gap: 25px;
+        font-size: 16px;
+    }
+
+    .nav-links a {
+        color: black;
+        text-decoration: none;
+        opacity: 0.7;
+        font-weight: 500;
+    }
+
+    .nav-links a:hover {
+        opacity: 1;
+    }
+
+    /* Page title */
+    .page-title {
+        padding: 25px;
+        font-size: 34px;
+        font-weight: bold;
+    }
+
+    .subtitle {
+        margin-top: -10px;
+        padding-left: 25px;
+        color: #666;
+        font-size: 16px;
+    }
+
+    /* Cards */
+    .cards {
+        display: flex;
+        gap: 20px;
+        padding: 20px 25px;
+    }
+
+    .card {
+        flex: 1;
+        padding: 20px;
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .card-title {
+        color: #666;
+        font-size: 14px;
+    }
+
+    .card-value {
+        font-size: 32px;
+        font-weight: bold;
+        margin-top: 5px;
+    }
+
+    /* Add/Delete buttons */
+    .action-card {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    button {
+        padding: 10px;
+        border: none;
+        background: #3b82f6;
+        color: white;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 15px;
+        font-weight: 500;
+    }
+
+    button:hover {
+        background: #2563eb;
+    }
+
+    /* Table */
+    .table-container {
+        background: white;
+        margin: 20px 25px;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 15px;
+    }
+
+    table th, table td {
+        padding: 12px;
+        border-bottom: 1px solid #eee;
+        font-size: 14px;
+        text-align: left;
+    }
+
+    table th {
+        color: #666;
+        font-weight: bold;
+    }
+
+    .action-icons span {
+        margin-right: 10px;
+        cursor: pointer;
+        font-size: 18px;
+    }
+
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<div class="navbar">
+    SmartPark
+    <div class="nav-links">
+        <a href="/dashboard"><button class="btn">Dashboard</button></a>
+        <a href="/users_and_vehicles">
+    <button class="btn">View Registered Users & Vehicles</button>
+</a>
+
+        <a href="/admin/charts" class="nav-btn"> <button class="btn">Analytics</button></a>
+
+        <a href="/download_monthly_report">
+    <button class="btn btn-primary">Download Monthly Report</button>
+</a>
+<a href="/logout">
+    <button class="btn btn-primary">Logout</button>
+</a>
+
+    </div>
+</div>
+
+<!-- Titles -->
+<div class="page-title">Admin Panel</div>
+<div class="subtitle">Manage parking operations and view analytics</div>
+
+<!-- Top Cards -->
+<div class="cards">
+    <div class="card">
+        <div class="card-title">Today's Revenue</div>
+        <div class="card-value"> ₹{{ revenue }}</div>
+    </div>
+
+    <div class="card">
+        <div class="card-title">Total Vehicles</div>
+        <div class="card-value">{{ total_vehicles }}</div>
+    </div>
+
+    <!-- Add / Delete Slot & Lot -->
+    <div class="card action-card">
+        <div class="card-title">Slot & Lot Management</div>
+
+        <button onclick="location.href='/add_spot'">Add Spot</button>
+        <button onclick="location.href='/add_lot'">Add Lot</button>
+        <button onclick="location.href='/delete_spot'">Delete Spot</button>
+        <button onclick="location.href='/delete_lot'">Delete Lot</button>
+    </div>
+</div>
+
+<!-- Active Parking Table -->
+<div class="table-container">
+    <h2>Active Parking Sessions</h2>
+
+    <table>
+        <tr>
+            <th>LICENSE PLATE</th>
+            <th>SPOT</th>
+            
+            <th>ENTRY TIME</th>
+            <th>DURATION</th>
+            <th>AMOUNT</th>
+            <th>ACTIONS</th>
+        </tr>
+
+        {% for entry in active %}
+        <tr>
+            <td>{{ entry.vehicle_number }}</td>
+            <td>{{ entry.spot_name }}</td>
+            
+            <td>{{ entry.entry_time }}</td>
+            <td>{{ entry.duration }}</td>
+            <td>${{ entry.amount }}</td>
+
+            <td class="action-icons">
+                <span onclick="viewDetails('{{ entry.vehicle_number }}')">👁</span>
+                <span onclick="releaseSlot('{{ entry.vehicle_number }}')" href="/release_slot">❌</span>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+<script>
+function releaseSlot(vehicle) {
+    fetch('/release_slot', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ vehicle_number: vehicle })
+    })
+    .then(res => res.json())
+    .then(data => {
+        alert(data.message);
+        location.reload();
+    });
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Add Parking Lot – SmartPark</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #f6f7fb;
+    }
+
+    .navbar {
+        display: flex;
+        align-items: center;
+        padding: 15px 25px;
+        background: white;
+        border-bottom: 1px solid #ddd;
+        font-size: 20px;
+        font-weight: bold;
+    }
+
+    .container {
+        max-width: 450px;
+        margin: 60px auto;
+        background: white;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+    }
+
+    h2 {
+        margin: 0 0 20px 0;
+        text-align: center;
+    }
+
+    label {
+        font-size: 14px;
+        color: #555;
+        font-weight: bold;
+    }
+
+    input {
+        width: 100%;
+        padding: 12px;
+        margin-top: 6px;
+        margin-bottom: 18px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        font-size: 15px;
+        background: #fafafa;
+    }
+
+    button {
+        width: 100%;
+        padding: 12px;
+        background: #2563eb;
+        color: white;
+        font-size: 16px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+    }
+
+    button:hover {
+        background: #1e4fd0;
+    }
+
+    .success {
+        margin-top: 15px;
+        text-align: center;
+        color: green;
+        font-weight: 600;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="navbar">SmartPark</div>
+
+<div class="container">
+    <h2>Add Parking Lot</h2>
+
+    <label>Lot Name</label>
+    <input type="text" id="lotName" placeholder="e.g. A Block Parking">
+
+    <label>Address / Location</label>
+    <input type="text" id="lotAddress" placeholder="e.g. Near Gate 2, Sector 22">
+
+    <label>Price Per Hour</label>
+    <input type="number" id="lotPrice" placeholder="e.g. 30">
+
+    <button onclick="addLot()">Add Lot</button>
+
+    <div id="response" class="success"></div>
+</div>
+
+<script>
+function addLot() {
+    let name = document.getElementById("lotName").value;
+    let address = document.getElementById("lotAddress").value;
+    let price = document.getElementById("lotPrice").value;
+
+    fetch('/add_lot', {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({
+            name: name,
+            address: address,
+            price_per_hour: price
+        })
+    })
+    .then(res => res.json())
+    .then(data => {
+        document.getElementById("response").innerHTML = data.message;
+    })
+    .catch(err => {
+        alert("Error adding lot");
+        console.log(err);
+    });
+}
+</script>
+
+</body>
+</html>

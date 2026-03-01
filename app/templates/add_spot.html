@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Parking Spot</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background: #f6f7fb; /* light gray background same as screenshot */
+        }
+
+        /* NAVBAR */
+        .navbar {
+            width: 100%;
+            padding: 15px 25px;
+            font-size: 24px;
+            font-weight: bold;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            background: white;
+        }
+
+        /* MAIN CARD */
+        .card {
+            width: 480px;
+            margin: 60px auto;
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 0 25px rgba(0,0,0,0.08);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 28px;
+            color: #111;
+            font-weight: bold;
+        }
+
+        label {
+            font-size: 15px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 14px;
+            margin-top: 6px;
+            margin-bottom: 18px;
+            border-radius: 6px;
+            border: 1px solid #ddd;
+            font-size: 15px;
+            outline: none;
+            transition: 0.2s;
+            background: #fafafa;
+        }
+
+        input:focus, select:focus {
+            border-color: #2f67ff;
+            background: white;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background: #2f67ff;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .message {
+            padding: 12px;
+            text-align: center;
+            margin-bottom: 20px;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .success {
+            background: #e5f6e8;
+            color: #2fa04d;
+        }
+
+        .error {
+            background: #fde7e7;
+            color: #d64545;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="navbar">SmartPark</div>
+
+    <div class="card">
+        <h2>Add Parking Spot</h2>
+
+        {% if message %}
+            <div class="message {{ 'success' if success else 'error' }}">
+                {{ message }}
+            </div>
+        {% endif %}
+
+        <form action="/add_spot" method="POST">
+            <label>Select Parking Lot</label>
+            <select name="lot_id" required>
+                {% for lot in lots %}
+                    <option value="{{ lot.id }}">{{ lot.name }}</option>
+                {% endfor %}
+            </select>
+
+            <label>Spot Number</label>
+            <input type="number" name="spot_number" placeholder="e.g. 12" required>
+
+            <button type="submit">Add Spot</button>
+        </form>
+    </div>
+
+</body>
+</html>

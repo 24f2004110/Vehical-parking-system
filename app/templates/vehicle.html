@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Vehicles - SmartPark</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background:#f5f7fa;
+    }
+
+    /* NAVBAR */
+    .navbar {
+        display:flex;
+        align-items:center;
+        gap:30px;
+        background:white;
+        padding:15px 30px;
+        border-bottom:1px solid #ddd;
+    }
+    .logo {
+        font-weight:bold;
+        font-size:20px;
+        margin-right:40px;
+    }
+    .nav-item {
+        text-decoration:none;
+        color:#444;
+        font-size:16px;
+    }
+    .nav-item:hover {
+        color:#0066ff;
+        text-decoration:underline;
+    }
+
+    /* CONTAINER */
+    .container {
+        width:90%;
+        margin:auto;
+        margin-top:40px;
+    }
+
+    h2 {
+        margin-bottom:20px;
+        color:#333;
+    }
+
+    /* ADD VEHICLE CARD */
+    .add-card {
+        background:white;
+        padding:25px;
+        border-radius:10px;
+        box-shadow:0 2px 6px rgba(0,0,0,0.1);
+        margin-bottom:30px;
+    }
+
+    .form-group {
+        margin-bottom:15px;
+    }
+    label {
+        font-size:14px;
+        color:#444;
+    }
+    input {
+        width:100%;
+        padding:10px;
+        margin-top:5px;
+        border-radius:8px;
+        border:1px solid #ccc;
+        font-size:14px;
+    }
+    button {
+        background:#0066ff;
+        border:none;
+        color:white;
+        padding:12px 20px;
+        border-radius:8px;
+        font-size:15px;
+        cursor:pointer;
+        margin-top:10px;
+    }
+    button:hover {
+        background:#0050d4;
+    }
+
+    /* VEHICLE LIST */
+    .vehicle-list {
+        display:flex;
+        flex-direction:column;
+        gap:15px;
+        margin-top:20px;
+    }
+
+    .vehicle-card {
+        background:white;
+        padding:15px 20px;
+        border-radius:10px;
+        box-shadow:0 2px 6px rgba(0,0,0,0.1);
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+    }
+
+    .vehicle-info {
+        font-size:16px;
+        font-weight:bold;
+    }
+
+    .remove-btn {
+        background:#ff4d4d;
+        padding:8px 14px;
+        border-radius:6px;
+        color:white;
+        border:none;
+        cursor:pointer;
+    }
+    .remove-btn:hover {
+        background:#cc0000;
+    }
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <span class="logo">SmartPark</span>
+    <a href="/dashboard" class="nav-item">📊 Dashboard</a>
+    <a href="/vehicles" class="nav-item">🚗 Vehicles</a>
+    <a href="/release" class="nav-item">🚪 Release Slot</a>
+    {% if session['role'] == 'admin' %}
+    <a href="/admin" class="nav-item">⚙️ Admin</a>
+    {% endif %}
+</div>
+
+<div class="container">
+
+    <h2>Manage Your Vehicles</h2>
+
+    <!-- ADD VEHICLE -->
+    <div class="add-card">
+        <h3>Add New Vehicle</h3>
+        <form action="/add_vehicle" method="POST">
+            <div class="form-group">
+                <label>Vehicle Number</label>
+                <input type="text" name="vehicle_number" required>
+            </div>
+
+            
+            <button type="submit">Add Vehicle</button>
+        </form>
+    </div>
+
+    <!-- VEHICLE LIST -->
+    <h3>Your Registered Vehicles</h3>
+
+    <div class="vehicle-list">
+        {% for v in vehicles %}
+        <div class="vehicle-card">
+            <div class="vehicle-info">
+                🚗 {{ v.vehicle_number }} — {{ v.owner_name }}  
+            </div>
+            
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+</body>
+</html>

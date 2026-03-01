@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Registered Users & Vehicles</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #f5f7fb;
+            font-family: 'Inter', Arial, sans-serif;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            padding: 20px 40px;
+            background: white;
+            border-bottom: 1px solid #e6e6e6;
+        }
+
+        .header h2 {
+            margin: 0;
+            font-size: 24px;
+            font-weight: 600;
+        }
+
+        .nav-btn {
+            background: #4f8ef7;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 10px;
+            text-decoration: none;
+            margin-left: 10px;
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .nav-btn:hover {
+            background: #3b79e3;
+        }
+
+        .container {
+            width: 90%;
+            margin: 40px auto;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+            margin-bottom: 25px;
+        }
+
+        .user-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .vehicle-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        .vehicle-table th, .vehicle-table td {
+            padding: 12px;
+            border-bottom: 1px solid #e6e6e6;
+            text-align: left;
+            font-size: 15px;
+        }
+
+        .vehicle-table th {
+            font-weight: 600;
+            background: #f0f3fa;
+        }
+
+        .no-vehicle {
+            padding: 12px;
+            font-size: 15px;
+            color: #c44;
+            font-style: italic;
+        }
+
+        .back-btn {
+            display: inline-block;
+            background: #4f8ef7;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 15px;
+        }
+
+        .back-btn:hover {
+            background: #3b79e3;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h2>Registered Users & Vehicles</h2>
+
+        <div>
+            <a href="/admin" class="nav-btn">Admin</a>
+            <a href="/" class="nav-btn">Dashboard</a>
+        </div>
+    </div>
+
+    <div class="container">
+
+        <a href="/admin" class="back-btn">⬅ Back</a>
+
+        {% for item in user_data %}
+            <div class="card">
+                <div class="user-title">👤 {{ item.user.username }}</div>
+
+                {% if item.vehicles %}
+                    <table class="vehicle-table">
+                        <tr>
+                            <th>Vehicle Number</th>
+                            <th>Owner</th>
+                            <th>Entry Time</th>
+                            <th>Exit Time</th>
+                            <th>Parked?</th>
+                        </tr>
+
+                        {% for v in item.vehicles %}
+                        <tr>
+                            <td>{{ v.vehicle_number }}</td>
+                            <td>{{ v.owner_name }}</td>
+                            <td>{{ v.entry_time }}</td>
+                            <td>{{ v.exit_time if v.exit_time else "Still Inside" }}</td>
+                            <td>{{ "Yes" if v.is_parked else "No" }}</td>
+                        </tr>
+                        {% endfor %}
+                    </table>
+                {% else %}
+                    <div class="no-vehicle">No vehicles registered.</div>
+                {% endif %}
+            </div>
+        {% endfor %}
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Release Parking Slot - SmartPark</title>
+
+<style>
+    body { margin:0; font-family: Arial; background:#f5f7fa; }
+
+    .navbar {
+        background:white; padding:15px 30px;
+        border-bottom:1px solid #ddd;
+        display:flex; gap:30px; align-items:center;
+    }
+    .logo { font-weight:bold; font-size:20px; margin-right:40px; }
+    .nav-item { text-decoration:none; color:#444; }
+    .nav-item:hover { color:#0066ff; text-decoration:underline; }
+
+    .container {
+        width: 70%;
+        margin: auto;
+        margin-top: 40px;
+        background:white;
+        padding:25px;
+        border-radius:10px;
+        box-shadow:0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    h2 { margin-bottom:20px; color:#333; }
+
+    label { font-size:14px; }
+    input {
+        width:100%; padding:10px; margin-top:8px;
+        border-radius:8px; border:1px solid #ccc;
+        font-size:15px;
+    }
+    button {
+        margin-top:15px; padding:12px 20px;
+        background:#0066ff; border:none;
+        color:white; font-size:15px;
+        border-radius:8px; cursor:pointer;
+    }
+    button:hover { background:#0050d4; }
+
+    .result-box {
+        margin-top:25px;
+        padding:20px;
+        border-radius:10px;
+        background:#e8f3ff;
+        border-left:4px solid #0066ff;
+    }
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <span class="logo">SmartPark</span>
+    <a href="/dashboard" class="nav-item">📊 Dashboard</a>
+    <a href="/vehicles" class="nav-item">🚗 Vehicles</a>
+    <a href="/release" class="nav-item">🚪 Release Slot</a>
+    {% if session['role'] == 'admin' %}
+        <a href="/admin" class="nav-item">⚙️ Admin</a>
+    {% endif %}
+</div>
+
+<div class="container">
+
+    <h2>Release Parking Slot</h2>
+
+    <form action="/release_slot" method="POST">
+        <label>Enter Vehicle Number</label>
+        <input type="text" name="vehicle_number" placeholder="UP16 XX 1234" required>
+
+        <button type="submit">Release Slot</button>
+    </form>
+
+    {% if result %}
+    <div class="result-box">
+        <h3>Slot Released Successfully</h3>
+        <p><b>Vehicle:</b> {{ result.vehicle }}</p>
+        <p><b>Slot:</b> {{ result.slot }}</p>
+        <p><b>Lot:</b> {{ result.lot }}</p>
+        <p><b>Hours Parked:</b> {{ result.hours }}</p>
+        <p><b>Total Cost:</b> ₹{{ result.cost }}</p>
+    </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>

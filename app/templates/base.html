@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Vehicle Parking System</title>
+
+    <!-- FULL CSS INCLUDED HERE -->
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #f5f7fa;
+            font-family: "Poppins", Arial, sans-serif;
+        }
+
+        /* NAVBAR */
+        nav {
+            background: #007bff;
+            padding: 15px 40px;
+            display: flex;
+            gap: 30px;
+            align-items: center;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: white;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            opacity: 0.8;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            height: 60vh;
+            background: linear-gradient(135deg, #007bff, #00b7ff);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 20px;
+            border-radius: 14px;
+            margin: 30px auto;
+            width: 90%;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .hero-title {
+            font-size: 42px;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .hero-subtitle {
+            font-size: 20px;
+            opacity: 0.95;
+            margin-bottom: 20px;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background: white;
+            color: #007bff;
+            padding: 12px 25px;
+            font-weight: bold;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: 0.3s ease;
+            font-size: 17px;
+        }
+
+        .btn-primary:hover {
+            background: #eaf5ff;
+            transform: translateY(-3px);
+        }
+
+        /* FEATURES SECTION */
+        .features {
+            width: 90%;
+            margin: 40px auto;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 25px;
+            width: 30%;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+        }
+
+        .feature-card h3 {
+            font-size: 22px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        @media (max-width: 850px) {
+            .features {
+                flex-direction: column;
+                align-items: center;
+            }
+            .feature-card {
+                width: 90%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav>
+        <a href="/">🏠 Home</a>
+        <a href="{{ url_for('login') }}">🔐 Login</a>
+        <a href="/register">📝 Register</a>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <div class="hero">
+        <div>
+            <h1 class="hero-title">🚗 Vehicle Parking Management System</h1>
+            <p class="hero-subtitle">Smart • Fast • Seamless Parking Experience</p>
+
+            <a href="/login" class="btn-primary">Get Started →</a>
+        </div>
+    </div>
+
+    <!-- FEATURES SECTION -->
+    <section class="features">
+        <div class="feature-card">
+            <h3>📍 Easy Slot Booking</h3>
+            <p>Reserve parking spots instantly with real-time availability.</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>📊 Smart Reports</h3>
+            <p>Generate monthly parking reports & analytics.</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>🚘 Track Your Vehicles</h3>
+            <p>Manage your registered vehicles easily through dashboard.</p>
+        </div>
+    </section>
+
+</body>
+</html>

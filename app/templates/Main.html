@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartPark Dashboard</title>
+
+<style>
+  body { margin:0; font-family: Arial; background:#f5f7fa; }
+  .navbar {
+    background:white; padding:15px 30px; font-size:20px;
+    border-bottom:1px solid #ddd; font-weight:bold;
+  }
+
+  .top-cards { display:flex; gap:20px; padding:20px 30px; }
+  .card {
+    background:white; padding:20px; flex:1; border-radius:10px;
+    box-shadow:0 2px 6px rgba(0,0,0,0.1);
+  }
+  .title { color:#666; font-size:14px; }
+  .value { font-size:28px; font-weight:bold; margin-top:5px; }
+
+  .parking-section { margin:20px 30px; }
+  h2 { margin-bottom:5px; }
+  h3 { margin-top:30px; }
+
+  .legend span {
+    padding:6px 12px; border-radius:5px; margin-right:10px; font-size:14px;
+    display:inline-block;
+  }
+  .available { background:#d5f5d5; }
+  .occupied { background:#f5d5d5; }
+  .reserved { background:#f7e8c5; }
+
+  .grid {
+    display:grid; grid-template-columns:repeat(10,1fr);
+    gap:12px; margin-top:15px;
+  }
+
+  .slot {
+    border-radius:10px; padding:10px; text-align:center;
+    box-shadow:0 2px 5px rgba(0,0,0,0.1);
+    background:white; border:2px solid transparent;
+    cursor:pointer;
+  }
+
+  .slot.available { border-color:#66d27c; background:#e9fbe9; }
+  .slot.occupied { border-color:#ff6b6b; background:#ffe4e4; }
+  .slot.reserved { border-color:#d9a441; background:#fff1d6; }
+
+  .slot-id { font-weight:bold; }
+  .slot-status { font-size:14px; margin-top:4px; }
+  .navbar {
+    display:flex;
+    align-items:center;
+    gap:30px;
+    background:white;
+    padding:15px 30px;
+    border-bottom:1px solid #ddd;
+}
+
+.nav-item {
+    text-decoration:none;
+    color:#444;
+    font-size:16px;
+}
+
+.nav-item:hover {
+    color:#0066ff;
+    text-decoration:underline;
+}
+
+.logo {
+    font-weight:bold;
+    font-size:20px;
+    margin-right:40px;
+}
+
+</style>
+</head>
+
+<body>
+<div class="navbar">
+    SmartPark Dashboard
+
+     <a href="/vehicles" class="nav-item">
+        <span>🚗 Vehicles</span>
+    </a>
+    <a href="/user/summary" class="nav-item">View My Parking Summary</a>
+
+    <a href="/release" class="nav-item">🚪 Release Slot</a>
+
+    <span style="float:right; font-size:16px; font-weight:normal;">
+        Hello, {{ username }}
+    </span>
+</div>
+
+
+
+<div class="top-cards">
+  <div class="card">
+    <div class="title">Total Spots</div>
+    <div class="value">{{ total_spots }}</div>
+  </div>
+
+  <div class="card">
+    <div class="title">Available</div>
+    <div class="value">{{ available_spots }}</div>
+  </div>
+
+  <div class="card">
+    <div class="title">Occupied</div>
+    <div class="value">{{ occupied_spots }}</div>
+  </div>
+
+  <div class="card">
+    <div class="title">Reserved</div>
+    <div class="value">{{ reserved_spots }}</div>
+  </div>
+</div>
+
+<div class="parking-section">
+  <h2>Parking Overview</h2>
+
+  <div class="legend">
+    <span class="available">Available</span>
+    <span class="occupied">Occupied</span>
+    <span class="reserved">Reserved</span>
+  </div>
+
+  {% for lot in parking_lots %}
+    <h3>{{ lot.address }}</h3>
+
+    <div class="grid">
+      {% for spot in lot.spots %}
+        <div 
+            class="slot {{ spot.status }}"
+            onclick="allocateSlot({{ lot.id }}, {{ spot.id }})">
+
+          <div class="slot-id">{{ spot.spot_number }}</div>
+
+          <div class="slot-status">
+            {% if spot.status == "available" %}
+              Free
+            {% else %}
+              {{ spot.vehicle_number }}
+            {% endif %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% endfor %}
+</div>
+
+
+<script>
+function allocateSlot(lotId, spotId) {
+    const vehicle_number = prompt("Enter Vehicle Number:");
+
+    if (!vehicle_number) {
+        alert("Vehicle number is required!");
+        return;
+    }
+
+    fetch("/allocate_clicked_slot", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            vehicle_number: vehicle_number,
+            lot_id: lotId,
+            spot_id: spotId
+        })
+    })
+    .then(res => res.json())
+    .then(data => {
+        alert(data.message);
+        location.reload();
+    })
+    .catch(err => {
+        alert("Error occurred");
+        console.error(err);
+    });
+}
+</script>
+
+</body>
+</html>
